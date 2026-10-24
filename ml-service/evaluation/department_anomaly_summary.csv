@@ -1,0 +1,7 @@
+department,total_records,normal_records,anomaly_records,surge_count,drop_count,anomaly_percentage
+General Medicine,365,351,14,12,2,3.84
+Ent,365,353,12,4,8,3.29
+Cardiology,365,354,11,8,3,3.01
+Orthopedics,365,355,10,7,3,2.74
+Dermatology,365,361,4,3,1,1.1
+Pediatrics,365,361,4,2,2,1.1

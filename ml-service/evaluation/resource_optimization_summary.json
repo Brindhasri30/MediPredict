@@ -1,0 +1,15 @@
+{
+    "total_records": 2190,
+    "total_shortage_records": 2108,
+    "doctor_shortage_records": 1606,
+    "nurse_shortage_records": 2114,
+    "specialist_shortage_records": 2028,
+    "bed_shortage_records": 0,
+    "opd_room_shortage_records": 1952,
+    "critical_priority_records": 669,
+    "high_priority_records": 964,
+    "medium_priority_records": 475,
+    "low_priority_records": 82,
+    "most_affected_department": "General Medicine",
+    "most_common_shortage_resource": "Nurses"
+}

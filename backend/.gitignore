@@ -1,0 +1,10 @@
+# Compiled output
+target/
+
+# Env files — never commit real credentials
+.env
+
+# IDE
+.idea/
+*.iml
+.vscode/

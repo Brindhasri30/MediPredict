@@ -1,0 +1,14 @@
+{
+    "total_records": 2190,
+    "records_with_doctor_shortage": 1606,
+    "records_with_nurse_shortage": 2114,
+    "records_with_specialist_shortage": 2028,
+    "records_with_bed_shortage": 0,
+    "records_with_opd_room_shortage": 1952,
+    "records_with_any_shortage": 2162,
+    "doctor_shortage_percentage": 73.33,
+    "nurse_shortage_percentage": 96.53,
+    "specialist_shortage_percentage": 92.6,
+    "bed_shortage_percentage": 0.0,
+    "opd_room_shortage_percentage": 89.13
+}

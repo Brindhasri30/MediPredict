@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[#fcfaff] text-gray-800 font-sans antialiased;
+    background-image:
+      radial-gradient(circle at 15% 50%, rgba(192, 132, 252, 0.05), transparent 25%),
+      radial-gradient(circle at 85% 30%, rgba(232, 121, 249, 0.05), transparent 25%);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-md border border-brand-100 rounded-3xl shadow-sm shadow-brand-100;
+  }
+
+  .badge-up {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium
+           bg-emerald-50 text-emerald-600 border border-emerald-100;
+  }
+
+  .badge-pending {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium
+           bg-amber-50 text-amber-600 border border-amber-100;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-brand-500 to-accent bg-clip-text text-transparent;
+  }
+}

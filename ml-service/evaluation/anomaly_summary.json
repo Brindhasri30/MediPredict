@@ -1,0 +1,12 @@
+{
+    "total_records": 2190,
+    "normal_records": 2135,
+    "anomaly_records": 55,
+    "patient_surge_count": 36,
+    "patient_drop_count": 19,
+    "anomaly_percentage": 2.51,
+    "low_severity_count": 44,
+    "medium_severity_count": 6,
+    "high_severity_count": 3,
+    "critical_severity_count": 2
+}

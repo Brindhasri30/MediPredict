@@ -1,0 +1,8 @@
+{
+    "description": "Configurable resource planning ratios (planning assumptions for MediPredict resource demand calculation)",
+    "doctor_ratio": 25,
+    "nurse_ratio": 10,
+    "specialist_ratio": 50,
+    "bed_ratio": 8,
+    "opd_room_ratio": 30
+}

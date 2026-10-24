@@ -1,0 +1,32 @@
+{
+    "models": [
+        {
+            "Model": "XGBoost",
+            "MAE": 7.670271396636963,
+            "RMSE": 10.082032203674316,
+            "R2": 0.9891802072525024,
+            "MAPE": 4.76646840381769
+        },
+        {
+            "Model": "LightGBM",
+            "MAE": 9.178120141092677,
+            "RMSE": 16.068578047646096,
+            "R2": 0.9725160667016166,
+            "MAPE": 5.089612117594151
+        },
+        {
+            "Model": "LSTM",
+            "MAE": 15.225374221801758,
+            "RMSE": 25.873136520385742,
+            "R2": 0.9287438988685608,
+            "MAPE": 9.064102172851562
+        }
+    ],
+    "ranking": [
+        "XGBoost",
+        "LightGBM",
+        "LSTM"
+    ],
+    "selected_model": "XGBoost",
+    "reason": "XGBoost achieves the lowest MAE, lowest RMSE, lowest MAPE and highest R\u00b2 on the unseen test dataset."
+}

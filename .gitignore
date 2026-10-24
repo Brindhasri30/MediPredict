@@ -1,0 +1,53 @@
+# ====================
+# OS
+# ====================
+.DS_Store
+Thumbs.db
+desktop.ini
+powershell.bat
+**/powershell.bat
+
+# ====================
+# IDE / Editors
+# ====================
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+
+# ====================
+# Frontend (Node.js)
+# ====================
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+frontend/.env.*.local
+
+# ====================
+# Backend (Maven / Java)
+# ====================
+backend/target/
+backend/*.class
+backend/*.jar
+
+# ====================
+# ML Service (Python)
+# ====================
+ml-service/.venv/
+ml-service/__pycache__/
+ml-service/**/__pycache__/
+ml-service/**/*.pyc
+ml-service/.env
+ml-service/.pytest_cache/
+
+# ====================
+# Dataset (never commit raw data)
+# ====================
+dataset/
+
+# ====================
+# Logs
+# ====================
+*.log
+logs/
