@@ -178,6 +178,7 @@ export interface PaginatedResponse<T> {
 export interface ShapFactor {
   feature: string;
   feature_name: string;
+  group?: string;
   value: number;
   value_formatted: string;
   shap_value: number;
@@ -185,13 +186,27 @@ export interface ShapFactor {
   explanation: string;
 }
 
+export interface FeatureGroupContribution {
+  name: string;
+  shap_sum: number;
+  direction: "positive" | "negative";
+  top_feature: string;
+  factor_count: number;
+}
+
 export interface ShapExplanation {
   prediction: number;
+  raw_prediction?: number;
   base_value: number;
+  shap_sum?: number;
+  additivity_check_passed?: boolean;
+  units?: string;
   top_positive_factors: ShapFactor[];
   top_negative_factors: ShapFactor[];
+  feature_groups?: FeatureGroupContribution[];
   all_factors: ShapFactor[];
   narrative_explanation: string;
+  shap_disabled?: boolean;
 }
 
 export interface PredictionResult {

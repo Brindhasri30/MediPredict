@@ -225,6 +225,34 @@ public class PredictionIntegrationService {
     public Map<String, Object> getPredictionExplanation(Map<String, Object> requestPayload) {
         String endpoint = fastApiUrl + "/api/predict/explain";
         try {
+            // Enrich payload with recorded database environmental variables if available
+            String dateStr = (String) requestPayload.get("date");
+            if (dateStr == null) {
+                dateStr = (String) requestPayload.get("forecast_date");
+            }
+            String department = (String) requestPayload.get("department");
+
+            if (dateStr != null && department != null && !requestPayload.containsKey("temperature_c")) {
+                try {
+                    LocalDate date = LocalDate.parse(dateStr);
+                    Optional<HospitalDailyData> dataOpt = hospitalDailyDataRepository.findByDateAndDepartment(date, department);
+                    if (dataOpt.isPresent()) {
+                        HospitalDailyData data = dataOpt.get();
+                        requestPayload.put("temperature_c", data.getTemperatureC());
+                        requestPayload.put("humidity", data.getHumidity());
+                        requestPayload.put("rainfall_mm", data.getRainfallMm());
+                        requestPayload.put("aqi", data.getAqi());
+                        requestPayload.put("pm25", data.getPm25());
+                        requestPayload.put("pm10", data.getPm10());
+                        requestPayload.put("holiday", data.getHoliday());
+                        requestPayload.put("weekday", data.getWeekday());
+                        requestPayload.put("month", data.getMonth());
+                        requestPayload.put("year", data.getYear());
+                    }
+                } catch (Exception ignored) {
+                }
+            }
+
             ResponseEntity<Map> response = restTemplate.postForEntity(endpoint, requestPayload, Map.class);
             if (response.getStatusCode().is2xxSuccessful() && response.getBody() != null) {
                 return response.getBody();

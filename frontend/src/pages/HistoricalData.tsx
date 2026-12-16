@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Database, Search, SlidersHorizontal, Calendar as CalendarIcon } from "lucide-react";
+import { Database } from "lucide-react";
 import { HistoricalDataSection } from "@/components/HistoricalDataSection";
 
 export default function HistoricalDataPage() {
@@ -18,27 +18,33 @@ export default function HistoricalDataPage() {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 animate-fade-in">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
-            <Database className="h-6 w-6 text-blue-600" />
-            Historical Hospital Operational Records (PostgreSQL Database)
-          </h1>
-          <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">
-            Paginated hospital daily records containing patient intake, doctor staffing, beds, weather & calendar attributes
-          </p>
+      <div className="surface-card p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="flex items-start gap-3">
+          <div className="p-2.5 rounded-xl bg-blue-100/80 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400">
+            <Database className="h-6 w-6" />
+          </div>
+          <div>
+            <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              Daily Hospital Visit &amp; Staffing Logs
+            </h1>
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+              Browse daily clinic patient arrivals, doctor &amp; nurse staffing, bed capacity, and local weather records
+            </p>
+          </div>
         </div>
 
         {/* Filter Controls */}
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center space-x-2">
-            <label className="text-xs font-semibold text-gray-500 uppercase">Dept:</label>
+          <div className="flex items-center gap-2">
+            <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+              Dept
+            </label>
             <select
               value={selectedDept}
               onChange={(e) => setSelectedDept(e.target.value)}
-              className="text-xs sm:text-sm border border-gray-200 dark:border-gray-600 rounded-xl px-3 py-2 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100 shadow-2xs focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="input-control"
             >
               <option value="All Departments">All Departments</option>
               {departments.map((d) => (
@@ -49,19 +55,21 @@ export default function HistoricalDataPage() {
             </select>
           </div>
 
-          <div className="flex items-center space-x-2 text-xs">
+          <div className="flex items-center gap-2 text-xs">
             <input
               type="date"
               value={startDate}
               onChange={(e) => setStartDate(e.target.value)}
-              className="border border-gray-200 dark:border-gray-600 rounded-lg px-2.5 py-1.5 bg-white dark:bg-gray-700"
+              className="input-control font-mono py-1.5"
+              aria-label="Start date"
             />
-            <span className="text-gray-400">to</span>
+            <span className="text-slate-400">to</span>
             <input
               type="date"
               value={endDate}
               onChange={(e) => setEndDate(e.target.value)}
-              className="border border-gray-200 dark:border-gray-600 rounded-lg px-2.5 py-1.5 bg-white dark:bg-gray-700"
+              className="input-control font-mono py-1.5"
+              aria-label="End date"
             />
           </div>
         </div>

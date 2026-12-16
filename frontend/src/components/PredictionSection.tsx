@@ -2,9 +2,32 @@ import React, { useState, useEffect } from "react";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { mlApi } from "@/api/mlApi";
 import type { PredictionResult, ShapExplanation } from "@/types/api";
-import { Loader2, Activity, User, Bed, Thermometer, ShieldAlert, Sparkles } from "lucide-react";
+import { 
+  Loader2, 
+  Activity, 
+  User, 
+  Bed, 
+  Thermometer, 
+  ShieldAlert, 
+  Sparkles,
+  TrendingUp,
+  Calendar,
+  SunMedium,
+  Building2,
+  CheckCircle2,
+  Layers,
+  ChevronDown,
+  ChevronUp
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+
+const GROUP_ICONS: Record<string, React.ReactNode> = {
+  "Recent Demand Trend": <TrendingUp className="h-4 w-4 text-indigo-500" />,
+  "Calendar & Seasonality": <Calendar className="h-4 w-4 text-amber-500" />,
+  "Weather & Environment": <SunMedium className="h-4 w-4 text-emerald-500" />,
+  "Department Baseline": <Building2 className="h-4 w-4 text-violet-500" />,
+};
 
 interface PredictionSectionProps {
   selectedDept: string;
@@ -19,6 +42,7 @@ export const PredictionSection: React.FC<PredictionSectionProps> = ({
   const [result, setResult] = useState<PredictionResult | null>(null);
   const [shapExplanation, setShapExplanation] = useState<ShapExplanation | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [showAllFactors, setShowAllFactors] = useState<boolean>(false);
 
   useEffect(() => {
     setResult(null);
@@ -39,7 +63,6 @@ export const PredictionSection: React.FC<PredictionSectionProps> = ({
           }
         }
       })
-
       .catch(() => {});
   }, [startDate, selectedDept]);
 
@@ -68,26 +91,32 @@ export const PredictionSection: React.FC<PredictionSectionProps> = ({
   };
 
   return (
-    <Card className="w-full mt-6 bg-gradient-to-br from-indigo-50 to-white dark:from-gray-900 dark:to-gray-800 shadow-xl border-indigo-100 dark:border-gray-700">
-      <CardHeader className="border-b border-indigo-100 dark:border-gray-700 bg-white/50 dark:bg-gray-800/50">
+    <Card className="w-full overflow-hidden border-indigo-200/70 dark:border-indigo-900/50 bg-gradient-to-br from-indigo-50/50 via-white to-violet-50/40 dark:from-slate-900 dark:via-slate-900 dark:to-indigo-950/20">
+      <CardHeader className="border-b border-indigo-100 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 backdrop-blur-sm">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-          <div>
-            <CardTitle className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-violet-600">
-              Live Prediction Engine with SHAP Explainability
-            </CardTitle>
-            <p className="text-sm text-gray-500 mt-1">
-              Generate real-time patient demand forecasts and individual SHAP attributions for {selectedDept} on {startDate || "selected date"}.
-            </p>
+          <div className="flex items-start gap-3">
+            <div className="p-2.5 bg-indigo-100/80 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 rounded-xl shrink-0">
+              <Sparkles className="h-5 w-5" />
+            </div>
+            <div>
+              <CardTitle className="text-lg sm:text-xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-violet-300">
+                Live Prediction Engine with SHAP Explainability
+              </CardTitle>
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+                Real-time patient demand forecasts &amp; individual SHAP attributions for{" "}
+                <span className="font-semibold text-slate-700 dark:text-slate-200">{selectedDept}</span> on{" "}
+                <span className="font-mono">{startDate || "selected date"}</span>
+              </p>
+            </div>
           </div>
-          <Button 
-            onClick={handleGenerate} 
+          <Button
+            onClick={handleGenerate}
             disabled={loading || !startDate || !selectedDept}
-            className="bg-indigo-600 hover:bg-indigo-700 text-white shadow-md transition-all hover:shadow-lg"
           >
             {loading ? (
               <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Generating forecast...
+                <Loader2 className="h-4 w-4 animate-spin" />
+                Generating...
               </>
             ) : (
               "Generate Forecast"
@@ -171,7 +200,7 @@ export const PredictionSection: React.FC<PredictionSectionProps> = ({
                     <div className="p-2 bg-indigo-100 text-indigo-600 rounded-lg">
                       <Bed className="h-5 w-5" />
                     </div>
-                    <h3 className="font-semibold text-gray-700 dark:text-gray-200">Resource Requirements</h3>
+                    <h3 className="font-semibold text-gray-700 dark:text-gray-200">Post-Forecast Sized Resources</h3>
                   </div>
                   <div className="grid grid-cols-2 gap-2 mt-3 text-sm">
                     <div className="flex justify-between"><span className="text-gray-500">Doctors:</span><span className="font-medium">{result.requiredDoctors}</span></div>
@@ -186,8 +215,8 @@ export const PredictionSection: React.FC<PredictionSectionProps> = ({
 
             {/* Why was this prediction made? SHAP Explainability Section */}
             {shapExplanation && (
-              <div className="mt-6 bg-slate-900/90 dark:bg-gray-900 border border-indigo-500/30 text-white rounded-xl p-6 shadow-2xl backdrop-blur-md">
-                <div className="flex flex-col md:flex-row items-start md:items-center justify-between border-b border-gray-700/60 pb-4 mb-5 gap-4">
+              <div className="mt-6 bg-slate-900 border border-indigo-500/30 text-white rounded-2xl p-6 shadow-2xl space-y-6">
+                <div className="flex flex-col md:flex-row items-start md:items-center justify-between border-b border-gray-700/60 pb-4 gap-4">
                   <div className="flex items-center space-x-3">
                     <div className="p-2.5 bg-gradient-to-r from-indigo-500 to-violet-500 rounded-lg text-white shadow-md">
                       <Sparkles className="h-6 w-6" />
@@ -197,7 +226,7 @@ export const PredictionSection: React.FC<PredictionSectionProps> = ({
                         Why was this prediction made?
                       </h3>
                       <p className="text-xs text-gray-400">
-                        Individual Prediction SHAP Explainability & Contribution Breakdown
+                        Additive SHAP attribution on pure demand drivers (no resource leakage)
                       </p>
                     </div>
                   </div>
@@ -207,14 +236,102 @@ export const PredictionSection: React.FC<PredictionSectionProps> = ({
                   </div>
                 </div>
 
-                {/* Narrative Explanation */}
-                <div className="mb-6 p-4 rounded-lg bg-indigo-950/40 border border-indigo-500/20 text-indigo-100 text-sm leading-relaxed font-medium flex items-start space-x-3">
+                {/* Additive Math Equation Card (Baseline + SHAP = Prediction) */}
+                <div className="p-4 bg-gray-950/70 border border-gray-800 rounded-xl">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-xs font-bold text-gray-300 flex items-center space-x-1.5">
+                      <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                      <span>Decomposed SHAP Summation</span>
+                    </span>
+                    <span className="text-[11px] text-emerald-400 font-semibold bg-emerald-950/60 px-2.5 py-0.5 rounded-full border border-emerald-500/20">
+                      Baseline + Feature Contributions = Exact Prediction
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 text-center pt-2">
+                    <div className="bg-gray-900/80 p-2.5 rounded-lg border border-gray-800">
+                      <span className="text-[11px] text-gray-400 block">Baseline Value (E[y])</span>
+                      <span className="text-base font-bold text-gray-200">
+                        {shapExplanation.base_value != null ? shapExplanation.base_value.toFixed(1) : 'N/A'}
+                      </span>
+                    </div>
+                    <div className="bg-gray-900/80 p-2.5 rounded-lg border border-gray-800">
+                      <span className="text-[11px] text-gray-400 block">Net SHAP Impact (∑φ)</span>
+                      <span className={`text-base font-bold ${
+                        (shapExplanation.shap_sum ?? 0) >= 0 ? "text-emerald-400" : "text-rose-400"
+                      }`}>
+                        {(shapExplanation.shap_sum ?? 0) >= 0 ? "+" : ""}
+                        {shapExplanation.shap_sum != null ? shapExplanation.shap_sum.toFixed(1) : 'N/A'}
+                      </span>
+                    </div>
+                    <div className="bg-gray-900/80 p-2.5 rounded-lg border border-gray-800">
+                      <span className="text-[11px] text-gray-400 block">Decomposed Sum</span>
+                      <span className="text-base font-bold text-indigo-300">
+                        {shapExplanation.base_value != null && shapExplanation.shap_sum != null
+                          ? (shapExplanation.base_value + shapExplanation.shap_sum).toFixed(1)
+                          : 'N/A'}
+                      </span>
+                    </div>
+                    <div className="bg-indigo-950/60 p-2.5 rounded-lg border border-indigo-500/30">
+                      <span className="text-[11px] text-indigo-300 block">Final Prediction</span>
+                      <span className="text-base font-extrabold text-white">
+                        {shapExplanation.prediction} patients
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Dynamic Narrative Explanation */}
+                <div className="p-4 rounded-xl bg-indigo-950/40 border border-indigo-500/20 text-indigo-100 text-sm leading-relaxed font-medium flex items-start space-x-3">
                   <div className="mt-0.5 text-indigo-400 text-lg">💡</div>
                   <div>{shapExplanation.narrative_explanation}</div>
                 </div>
 
+                {/* Feature Group Totals */}
+                {shapExplanation.feature_groups && shapExplanation.feature_groups.length > 0 && (
+                  <div>
+                    <h4 className="text-xs font-bold text-gray-300 uppercase tracking-wider mb-3 flex items-center space-x-2">
+                      <Layers className="h-4 w-4 text-indigo-400" />
+                      <span>Feature Group Attributions</span>
+                    </h4>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                      {shapExplanation.feature_groups.map((group) => {
+                        const isPos = group.direction === "positive";
+                        return (
+                          <div
+                            key={group.name}
+                            className={`p-3.5 rounded-xl border ${
+                              isPos
+                                ? "bg-emerald-950/20 border-emerald-500/20"
+                                : "bg-rose-950/20 border-rose-500/20"
+                            }`}
+                          >
+                            <div className="flex items-center justify-between mb-1.5">
+                              <div className="flex items-center space-x-1.5">
+                                {GROUP_ICONS[group.name] || <Sparkles className="h-4 w-4" />}
+                                <span className="text-xs font-bold text-gray-200">{group.name}</span>
+                              </div>
+                              <span
+                                className={`text-xs font-extrabold px-2 py-0.5 rounded ${
+                                  isPos
+                                    ? "text-emerald-400 bg-emerald-500/10"
+                                    : "text-rose-400 bg-rose-500/10"
+                                }`}
+                              >
+                                {isPos ? `+${group.shap_sum.toFixed(1)}` : group.shap_sum.toFixed(1)}
+                              </span>
+                            </div>
+                            <p className="text-[11px] text-gray-400">
+                              Lead: <span className="text-gray-300 font-medium">{group.top_feature}</span>
+                            </p>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
                 {/* Top Factors Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {/* Increasing Factors */}
                   <div className="bg-gray-800/80 rounded-xl p-4 border border-emerald-500/20 shadow-inner">
                     <h4 className="text-sm font-bold text-emerald-400 flex items-center space-x-2 mb-3">
@@ -265,17 +382,27 @@ export const PredictionSection: React.FC<PredictionSectionProps> = ({
                 </div>
 
                 {/* Horizontal SHAP Contribution Bar Chart */}
-                <div>
-                  <h4 className="text-xs font-bold text-gray-300 uppercase tracking-wider mb-4 flex items-center justify-between">
+                <div className="space-y-3 pt-2 border-t border-gray-800">
+                  <div className="flex justify-between items-center text-xs text-gray-400 font-semibold">
                     <span>Feature SHAP Contribution Chart</span>
-                    <span className="text-[11px] font-normal text-gray-400">Baseline Expectation: {shapExplanation.base_value != null ? shapExplanation.base_value.toFixed(1) : 'N/A'} patients</span>
-                  </h4>
-                  <div className="space-y-3 bg-gray-950/60 p-4 rounded-xl border border-gray-800">
-                    {[...shapExplanation.top_positive_factors, ...shapExplanation.top_negative_factors]
+                    <button
+                      onClick={() => setShowAllFactors(!showAllFactors)}
+                      className="flex items-center space-x-1 text-indigo-400 hover:text-indigo-300 text-xs font-medium cursor-pointer"
+                    >
+                      <span>{showAllFactors ? "Show Top 10 Drivers" : "Show All 29 Demand Features"}</span>
+                      {showAllFactors ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+                    </button>
+                  </div>
+
+                  <div className="space-y-2.5 bg-gray-950/60 p-4 rounded-xl border border-gray-800 max-h-96 overflow-y-auto">
+                    {(showAllFactors
+                      ? shapExplanation.all_factors
+                      : [...shapExplanation.top_positive_factors, ...shapExplanation.top_negative_factors]
+                    )
                       .sort((a, b) => Math.abs(b.shap_value) - Math.abs(a.shap_value))
                       .map((factor) => {
                         const maxShap = Math.max(
-                          ...[...shapExplanation.top_positive_factors, ...shapExplanation.top_negative_factors].map(f => Math.abs(f.shap_value)),
+                          ...shapExplanation.all_factors.map(f => Math.abs(f.shap_value)),
                           1
                         );
                         const pct = Math.min(100, Math.max(8, (Math.abs(factor.shap_value) / maxShap) * 100));
@@ -284,7 +411,14 @@ export const PredictionSection: React.FC<PredictionSectionProps> = ({
                         return (
                           <div key={factor.feature} className="space-y-1 text-xs">
                             <div className="flex justify-between text-gray-300 font-medium">
-                              <span>{factor.feature_name} <span className="text-gray-500 font-normal">({factor.value_formatted})</span></span>
+                              <span>
+                                {factor.feature_name} <span className="text-gray-500 font-normal">({factor.value_formatted})</span>
+                                {factor.group && (
+                                  <span className="text-[10px] text-gray-500 ml-2 px-1.5 py-0.2 bg-gray-800 rounded">
+                                    {factor.group}
+                                  </span>
+                                )}
+                              </span>
                               <span className={isPos ? "text-emerald-400 font-semibold" : "text-rose-400 font-semibold"}>
                                 {isPos ? `+${factor.shap_value.toFixed(1)}` : factor.shap_value.toFixed(1)}
                               </span>
@@ -304,6 +438,7 @@ export const PredictionSection: React.FC<PredictionSectionProps> = ({
                       })}
                   </div>
                 </div>
+
               </div>
             )}
           </div>

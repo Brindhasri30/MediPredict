@@ -8,12 +8,24 @@ router = APIRouter(prefix="/api", tags=["prediction"])
 @router.post("/predict", response_model=HospitalPredictionResponse)
 async def predict(request: HospitalPredictionRequest):
     try:
-        # 1. Prepare Features (time, encoding, historical lag/rolling)
-        features_df = feature_preparator.prepare_features(request)
+        # Prepare Features using the ONE unified function
+        features_df = feature_preparator.build_feature_vector(
+            department=request.department,
+            date=request.date,
+            temperature_c=request.temperature_c,
+            humidity=request.humidity,
+            rainfall_mm=request.rainfall_mm,
+            aqi=request.aqi,
+            pm25=request.pm25,
+            pm10=request.pm10,
+            holiday=request.holiday,
+            weekday=request.weekday,
+            month=request.month,
+            year=request.year
+        )
         
-        # 2. Predict (predicts patient count, calculates resources & anomalies if history available)
+        # Predict (predicts patient count, calculates post-forecast resources & anomalies)
         response = xgboost_predictor.predict(request, features_df)
-        
         return response
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Prediction failed: {str(e)}")

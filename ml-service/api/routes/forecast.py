@@ -53,28 +53,19 @@ async def get_forecast(
 async def forecast_future(request: FutureForecastRequest):
     try:
         custom_history_df = pd.DataFrame(request.history) if request.history else None
-        target_inputs = {
-            'doctors_available': request.doctors_available,
-            'nurses_available': request.nurses_available,
-            'specialists_available': request.specialists_available,
-            'beds_available': request.beds_available,
-            'opd_rooms_available': request.opd_rooms_available,
-            'temperature_c': request.temperature_c,
-            'humidity': request.humidity,
-            'rainfall_mm': request.rainfall_mm,
-            'aqi': request.aqi,
-            'pm25': request.pm25,
-            'pm10': request.pm10,
-            'holiday': request.holiday
-        }
-        # Remove None values so feature_preparator uses historical defaults
-        target_inputs = {k: v for k, v in target_inputs.items() if v is not None}
         
-        features_df = feature_preparator.prepare_future_features(
+        # Use the single unified function build_feature_vector (clean demand features only)
+        features_df = feature_preparator.build_feature_vector(
             department=request.department,
-            forecast_date=request.forecast_date,
-            custom_history_df=custom_history_df,
-            target_date_inputs=target_inputs
+            date=request.forecast_date,
+            temperature_c=request.temperature_c,
+            humidity=request.humidity,
+            rainfall_mm=request.rainfall_mm,
+            aqi=request.aqi,
+            pm25=request.pm25,
+            pm10=request.pm10,
+            holiday=request.holiday,
+            custom_history_df=custom_history_df
         )
         forecast_res = xgboost_predictor.predict_future(
             department=request.department,
@@ -88,5 +79,3 @@ async def forecast_future(request: FutureForecastRequest):
     except Exception as e:
         logger.error(f"Exception in forecast_future: {e}\n{traceback.format_exc()}")
         raise HTTPException(status_code=500, detail=f"Future forecasting failed: {str(e)}")
-
-

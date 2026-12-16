@@ -12,30 +12,62 @@
   }
 
   body {
-    @apply bg-[#fcfaff] text-gray-800 font-sans antialiased;
+    @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200;
     background-image:
-      radial-gradient(circle at 15% 50%, rgba(192, 132, 252, 0.05), transparent 25%),
-      radial-gradient(circle at 85% 30%, rgba(232, 121, 249, 0.05), transparent 25%);
+      radial-gradient(circle at 12% 18%, rgba(79, 70, 229, 0.05), transparent 32%),
+      radial-gradient(circle at 88% 12%, rgba(20, 184, 166, 0.05), transparent 28%);
     min-height: 100vh;
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(99, 102, 241, 0.08), transparent 35%),
+      radial-gradient(circle at 88% 12%, rgba(20, 184, 166, 0.06), transparent 30%);
+  }
+
+  /* Custom subtle scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-300/80 dark:bg-slate-700/80 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400 dark:bg-slate-600;
   }
 }
 
 @layer components {
+  .surface-card {
+    @apply bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-sm;
+  }
+
   .glass-card {
-    @apply bg-white/70 backdrop-blur-md border border-brand-100 rounded-3xl shadow-sm shadow-brand-100;
+    @apply bg-white/85 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-sm;
   }
 
   .badge-up {
     @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium
-           bg-emerald-50 text-emerald-600 border border-emerald-100;
+           bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800;
   }
 
   .badge-pending {
     @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium
-           bg-amber-50 text-amber-600 border border-amber-100;
+           bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800;
   }
 
   .gradient-text {
-    @apply bg-gradient-to-r from-brand-500 to-accent bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-indigo-600 via-violet-600 to-teal-500 dark:from-indigo-400 dark:via-violet-400 dark:to-teal-300 bg-clip-text text-transparent;
+  }
+
+  .input-control {
+    @apply border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm
+           bg-white dark:bg-slate-800/90 text-slate-800 dark:text-slate-100
+           shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500
+           transition-colors;
   }
 }
